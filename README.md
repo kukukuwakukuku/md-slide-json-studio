@@ -4,6 +4,8 @@
 
 完全オフラインで動作する **単体 HTML 版** と、エディタと並べてシームレスに編集できる **VS Code 拡張機能版** の2形態を提供しています。
 
+<img width="1098" height="732" alt="image" src="https://github.com/user-attachments/assets/a2b9fcbc-910a-4841-8df6-a07e3b6cbff9" />
+
 ---
 
 ## 主な特徴
