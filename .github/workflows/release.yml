@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Copy README to extension directory
+        run: cp README.md vscode-extension/README.md
+
       - name: Package VSIX
         working-directory: ./vscode-extension
         run: npx --yes @vscode/vsce package --allow-missing-repository
