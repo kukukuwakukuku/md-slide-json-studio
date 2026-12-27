@@ -1,0 +1,6 @@
+.vscode/**
+.gitignore
+**/*.map
+**/node_modules/**
+!LICENSE
+!THIRD-PARTY-NOTICES.txt
