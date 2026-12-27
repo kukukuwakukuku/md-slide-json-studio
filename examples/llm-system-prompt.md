@@ -40,6 +40,21 @@
 - `shape_type`: `"text_box"` | `"rectangle"` | `"round_rectangle"` | `"ellipse"` | `"triangle"` | `"arc"` | `"block_arrow"` | `"custom"`
   （※直線や矢印線を引きたい場合は `shape_type: "line"` ではなく、必ず下記の `type: "connector"` を使用してください）
 - `block_arrow` の場合は `"direction": "right" | "left" | "up" | "down"` を指定可能。
+- `custom` の場合は **`geometry`（`viewBox` と SVG `path`）が必須**です（自由曲線・波線・カスタムベクター図形を描画できます。`path` は `M, L, Q, T, C, S, A, Z` コマンドに対応）。
+  ```json
+  {
+    "id": "s2-custom-1",
+    "type": "shape",
+    "shape_type": "custom",
+    "transform": { "x": 120, "y": 500, "width": 400, "height": 180 },
+    "geometry": {
+      "viewBox": { "width": 400, "height": 180 },
+      "path": "M 0 90 Q 100 10, 200 90 T 400 90 L 400 180 L 0 180 Z"
+    },
+    "markdown": "自由曲線エリア",
+    "style": { "fill": "#DBEAFE", "stroke": "#2563EB", "strokeWidth": 2, "align": "center", "vertical_align": "middle" }
+  }
+  ```
 - `style`（すべて任意）:
   - `fill`: 塗りつぶし背景色（`"#RRGGBB"` 形式のみ。`rgba` や色名は不可。透明にする場合は省略）
   - `stroke`: 枠線色（`"#RRGGBB"` 形式）、`strokeWidth`: 太さ（pt）、`strokeDasharray`: `"6,4"`（破線）または `"2,3"`（点線）
