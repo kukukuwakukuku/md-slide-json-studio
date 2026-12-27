@@ -1,0 +1,925 @@
+{
+  "$schema": "https://json-schema.org",
+  "$id": "https://example.org",
+  "title": "MD-Slide JSON v1.0 Schema",
+  "description": "Markdown・LaTeX数式・図形・表・コネクタを論理座標で記述し、ネイティブPPTXへ変換するためのプレゼンテーション定義スキーマ。",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "metadata",
+    "slides"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema の参照URI（エディタ補完・検証用）"
+    },
+    "$comment": {
+      "type": "string",
+      "description": "スキーマやファイルに関する任意のコメント"
+    },
+    "format": {
+      "type": "string",
+      "const": "md-slide-json",
+      "description": "フォーマット識別子。固定値 \"md-slide-json\" を指定する。"
+    },
+    "version": {
+      "const": "1.0",
+      "description": "スキーマバージョン。固定値 \"1.0\" を指定する。"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "プレゼンテーション全体のメタデータ・キャンバスサイズ・デフォルト文字スタイル設定。",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "プレゼンテーションのタイトル。PPTX出力時のデフォルトファイル名としても使用される。"
+        },
+        "canvas_size": {
+          "$ref": "#/definitions/Size",
+          "default": { "width": 1920, "height": 1080 },
+          "description": "スライドの論理座標サイズ（px）。省略時は 1920x1080（16:9フルHD）が適用される。"
+        },
+        "pptx_width_cm": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 300,
+          "default": 33.867,
+          "description": "PPTX出力時の物理スライド幅（cm）。高さは canvas_size のアスペクト比から自動算出される。省略時は 33.867cm（標準ワイド13.333インチ）。"
+        },
+        "theme": {
+          "type": "object",
+          "description": "v1.0互換用のテーマ設定。新規作成時は text_defaults の使用を推奨。",
+          "properties": {
+            "font_family": {
+              "type": "string",
+              "description": "デフォルトフォント名"
+            },
+            "colors": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "テーマカラーマップ"
+            }
+          }
+        },
+        "text_defaults": {
+          "type": "object",
+          "description": "全スライド・全要素に継承されるデフォルトのテキストスタイル設定。",
+          "properties": {
+            "font_family": {
+              "type": "string",
+              "default": "Noto Sans JP",
+              "description": "基本フォントファミリー名（例: \"Noto Sans JP\", \"Meiryo\", \"Arial\"）"
+            },
+            "fontSize": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 14,
+              "description": "基本フォントサイズ（pt単位）。PPTXのフォントサイズと一致する。"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "default": "#1E293B",
+              "description": "基本文字色（#RRGGBB形式）"
+            },
+            "accent_color": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$",
+              "default": "#DC2626",
+              "description": "インラインアクセント記法（`text`）に適用する強調文字色（#RRGGBB形式）。省略時は #DC2626（赤）。"
+            },
+            "lineSpacing": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 9.99,
+              "default": 1.35,
+              "description": "行間倍率（例: 1.35）"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "description": "スライドページの配列。先頭から順に1ページ目、2ページ目として構成される。",
+      "items": {
+        "$ref": "#/definitions/Slide"
+      }
+    },
+    "masters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "standard"
+      ],
+      "description": "スライドマスター定義。standard は必須。cover / section / closing を省略した場合は standard の設定で補完される。",
+      "properties": {
+        "standard": {
+          "$ref": "#/definitions/Master",
+          "description": "標準コンテンツスライド用のマスター定義（必須）。"
+        },
+        "cover": {
+          "$ref": "#/definitions/Master",
+          "description": "表紙スライド用のマスター定義（省略時は standard を継承）。"
+        },
+        "section": {
+          "$ref": "#/definitions/Master",
+          "description": "中表紙（セクション区切り）スライド用のマスター定義（省略時は standard を継承）。"
+        },
+        "closing": {
+          "$ref": "#/definitions/Master",
+          "description": "結び（クロージング）スライド用のマスター定義（省略時は standard を継承）。"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Size": {
+      "type": "object",
+      "description": "幅と高さのサイズ定義（論理px）。",
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 1,
+          "description": "幅（論理px、1以上）"
+        },
+        "height": {
+          "type": "number",
+          "minimum": 1,
+          "description": "高さ（論理px、1以上）"
+        }
+      }
+    },
+    "Point": {
+      "type": "object",
+      "description": "キャンバス上の2次元座標点（論理px）。",
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "description": "左端からのX座標（論理px）"
+        },
+        "y": {
+          "type": "number",
+          "description": "上端からのY座標（論理px）"
+        }
+      }
+    },
+    "Transform": {
+      "type": "object",
+      "description": "要素の位置・サイズ・回転角度の定義。",
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "description": "左上のX座標（論理px）。グループ内の場合は親グループ左上からの相対座標。"
+        },
+        "y": {
+          "type": "number",
+          "description": "左上のY座標（論理px）。グループ内の場合は親グループ左上からの相対座標。"
+        },
+        "width": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMinimum": 0,
+          "description": "要素の幅（論理px、0より大きい値）"
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMinimum": 0,
+          "description": "要素の高さ（論理px、0より大きい値）"
+        },
+        "rotation": {
+          "type": "number",
+          "default": 0,
+          "description": "時計回りの回転角度（度単位、省略時は 0）"
+        }
+      }
+    },
+    "Style": {
+      "type": "object",
+      "description": "図形・表・コネクタ・テキストに適用する描画スタイル設定。",
+      "properties": {
+        "fill": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "塗りつぶし背景色（#RRGGBB形式）。省略時は透明。"
+        },
+        "stroke": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "枠線・線の色（#RRGGBB形式）。省略時は線なし。"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "minimum": 0,
+          "description": "枠線・線の太さ（pt単位、0以上）"
+        },
+        "strokeDasharray": {
+          "type": "string",
+          "description": "破線パターン（例: \"6,4\" で破線、\"2,3\" で点線、空文字または省略で実線）"
+        },
+        "padding": {
+          "description": "内側余白（pt単位）。数値一括指定、または top/right/bottom/left の個別指定が可能。",
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "object",
+              "properties": {
+                "top": { "type": "number" },
+                "right": { "type": "number" },
+                "bottom": { "type": "number" },
+                "left": { "type": "number" }
+              }
+            }
+          ]
+        },
+        "font_family": {
+          "type": "string",
+          "minLength": 1,
+          "description": "要素個別のフォントファミリー名（省略時は text_defaults を継承）"
+        },
+        "lineSpacing": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 9.99,
+          "description": "要素個別の行間倍率（省略時は text_defaults を継承）"
+        },
+        "fontSize": {
+          "type": "number",
+          "minimum": 1,
+          "description": "要素個別のフォントサイズ（pt単位、省略時は text_defaults を継承）"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "要素個別の基本文字色（#RRGGBB形式、省略時は text_defaults を継承）"
+        },
+        "accent_color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "要素個別のインラインアクセント記法（`text`）の文字色（#RRGGBB形式、省略時は text_defaults.accent_color を継承）"
+        },
+        "align": {
+          "type": "string",
+          "enum": ["left", "center", "right"],
+          "description": "水平方向のテキスト揃え（\"left\" / \"center\" / \"right\"）"
+        },
+        "vertical_align": {
+          "type": "string",
+          "enum": ["top", "middle", "bottom"],
+          "description": "垂直方向のテキスト揃え（\"top\" / \"middle\" / \"bottom\"）"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Slide": {
+      "type": "object",
+      "description": "1ページ分のスライド定義。",
+      "required": [
+        "id",
+        "elements"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ドキュメント全体で一意なスライドID（例: \"slide-1\"）"
+        },
+        "background": {
+          "type": "object",
+          "description": "スライド個別の背景上書き設定（省略時は適用マスターの背景を使用）。",
+          "required": ["type"],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["solid", "image"],
+              "description": "背景種別（\"solid\": 単色塗り / \"image\": 画像）"
+            },
+            "color": {
+              "type": "string",
+              "description": "type が \"solid\" の場合の背景色（#RRGGBB形式）"
+            },
+            "url": {
+              "type": "string",
+              "description": "type が \"image\" の場合の画像URL"
+            },
+            "base64": {
+              "type": "string",
+              "description": "type が \"image\" の場合のBase64データURI"
+            }
+          }
+        },
+        "notes": {
+          "type": "string",
+          "description": "発表者用スピーカーノート。PPTXのノート欄および発表者ビューに表示される。"
+        },
+        "elements": {
+          "type": "array",
+          "description": "スライド上に配置する要素の配列。配列の後ろにある要素ほど前面（手前）に描画される。",
+          "items": {
+            "$ref": "#/definitions/SlideNode"
+          }
+        },
+        "master": {
+          "enum": ["standard", "cover", "section", "closing"],
+          "default": "standard",
+          "description": "適用するスライドマスターの種類（省略時は \"standard\"）。"
+        }
+      }
+    },
+    "SlideNode": {
+      "description": "スライド内に配置可能な要素（グループ・図形/テキスト・画像・表・コネクタ）の共用体型。",
+      "oneOf": [
+        { "$ref": "#/definitions/GroupNode" },
+        { "$ref": "#/definitions/ShapeNode" },
+        { "$ref": "#/definitions/ImageNode" },
+        { "$ref": "#/definitions/TableNode" },
+        { "$ref": "#/definitions/ConnectorNode" }
+      ]
+    },
+    "GroupNode": {
+      "type": "object",
+      "description": "複数要素をまとめるグループコンテナ。PPTX出力時はネイティブグループ（p:grpSp）として出力される。",
+      "required": [
+        "id",
+        "type",
+        "transform",
+        "children"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ドキュメント全体で一意な要素ID"
+        },
+        "type": {
+          "const": "group",
+          "description": "要素種別（固定値 \"group\"）"
+        },
+        "name": {
+          "type": "string",
+          "description": "任意の要素名メモ"
+        },
+        "transform": {
+          "$ref": "#/definitions/Transform"
+        },
+        "style": {
+          "$ref": "#/definitions/Style"
+        },
+        "children": {
+          "type": "array",
+          "description": "グループ内に含まれる子要素の配列（座標は親グループ左上を原点とする相対座標）。",
+          "items": {
+            "$ref": "#/definitions/SlideNode"
+          }
+        },
+        "reference_size": {
+          "$ref": "#/definitions/Size",
+          "description": "子要素座標の基準となるローカル基準サイズ（省略時は transform の width/height）。均一スケールでのリサイズを推奨。"
+        }
+      }
+    },
+    "ShapeNode": {
+      "type": "object",
+      "description": "テキストボックスおよび各種基本図形・カスタムSVGパス図形。",
+      "required": [
+        "id",
+        "type",
+        "shape_type",
+        "transform"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ドキュメント全体で一意な要素ID"
+        },
+        "type": {
+          "const": "shape",
+          "description": "要素種別（固定値 \"shape\"）"
+        },
+        "name": {
+          "type": "string",
+          "description": "任意の要素名メモ"
+        },
+        "shape_type": {
+          "enum": [
+            "text_box",
+            "rectangle",
+            "round_rectangle",
+            "ellipse",
+            "triangle",
+            "arc",
+            "block_arrow",
+            "custom"
+          ],
+          "description": "図形プリセット種別。\"custom\" の場合は geometry の指定が必須。"
+        },
+        "transform": {
+          "$ref": "#/definitions/Transform"
+        },
+        "markdown": {
+          "type": "string",
+          "description": "図形内テキスト（Markdown & LaTeX数式対応）。見出し(#〜####)、箇条書き(- / 1.)、**太字**、*斜体*、__下線__、~~取消線~~、==黄色ハイライト==、`アクセント色文字`、$インライン数式$、$$ブロック数式$$ が使用可能。"
+        },
+        "geometry": {
+          "type": "object",
+          "description": "shape_type が \"custom\" の場合の自由曲線・ベクターパス定義。",
+          "required": ["viewBox", "path"],
+          "properties": {
+            "viewBox": {
+              "$ref": "#/definitions/Size",
+              "description": "SVG path 座標系の基準サイズ"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "description": "SVG path の d 属性文字列（M, L, Q, T, C, S, A, Z コマンド対応）"
+            }
+          }
+        },
+        "style": {
+          "$ref": "#/definitions/Style"
+        },
+        "direction": {
+          "enum": ["right", "left", "up", "down"],
+          "default": "right",
+          "description": "shape_type が \"block_arrow\" の場合の矢印の向き（省略時は \"right\"）。"
+        }
+      },
+      "if": {
+        "properties": { "shape_type": { "const": "custom" } }
+      },
+      "then": {
+        "required": ["geometry"]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "shape_type": { "const": "block_arrow" } },
+            "required": ["shape_type"]
+          },
+          "then": {
+            "properties": {
+              "direction": { "enum": ["right", "left", "up", "down"] }
+            }
+          }
+        }
+      ]
+    },
+    "ImageNode": {
+      "type": "object",
+      "description": "Base64埋め込み画像要素（PNG / JPEG / SVG対応）。",
+      "required": [
+        "id",
+        "type",
+        "transform",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ドキュメント全体で一意な要素ID"
+        },
+        "type": {
+          "const": "image",
+          "description": "要素種別（固定値 \"image\"）"
+        },
+        "name": {
+          "type": "string",
+          "description": "任意の要素名メモ"
+        },
+        "transform": {
+          "$ref": "#/definitions/Transform"
+        },
+        "source": {
+          "type": "object",
+          "description": "画像データソース（Base64データURI形式）。",
+          "required": ["base64"],
+          "properties": {
+            "base64": {
+              "type": "string",
+              "pattern": "^data:image/(png|jpeg|svg\\+xml);base64,[A-Za-z0-9+/]+={0,2}$",
+              "description": "data:image/png;base64,... 形式のBase64文字列"
+            }
+          },
+          "additionalProperties": false
+        },
+        "style": {
+          "$ref": "#/definitions/Style"
+        }
+      }
+    },
+    "TableNode": {
+      "type": "object",
+      "description": "セル結合・個別セルスタイル・Markdown/数式に対応したネイティブテーブル要素。",
+      "required": [
+        "id",
+        "type",
+        "transform",
+        "rows"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ドキュメント全体で一意な要素ID"
+        },
+        "type": {
+          "const": "table",
+          "description": "要素種別（固定値 \"table\"）"
+        },
+        "name": {
+          "type": "string",
+          "description": "任意の要素名メモ"
+        },
+        "transform": {
+          "$ref": "#/definitions/Transform"
+        },
+        "column_widths": {
+          "type": "array",
+          "minItems": 1,
+          "description": "各列の幅比率の配列（合計 1.0）。省略時は列数に応じて均等割り（1/列数）で自動補完される。",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          }
+        },
+        "row_heights": {
+          "type": "array",
+          "minItems": 1,
+          "description": "各行の高さ比率の配列（合計 1.0、要素数は rows と一致）。省略時は行数に応じて均等割り（1/行数）で自動補完される。",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "description": "行データの2次元配列（rows[行][列]）。",
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "description": "テーブルセル定義。空セルの場合は {} のように markdown を省略可能。",
+              "properties": {
+                "markdown": {
+                  "type": "string",
+                  "default": "",
+                  "description": "セル内テキスト（Markdown & LaTeX数式対応、省略時は空文字）。"
+                },
+                "style": {
+                  "$ref": "#/definitions/CellStyle"
+                },
+                "rowSpan": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "縦方向のセル結合数（1以上の整数）"
+                },
+                "colSpan": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "横方向のセル結合数（1以上の整数）"
+                }
+              }
+            }
+          }
+        },
+        "border": {
+          "type": "object",
+          "description": "テーブル全体の罫線スタイル設定。",
+          "properties": {
+            "color": {
+              "type": "string",
+              "default": "#CBD5E1",
+              "description": "罫線色（#RRGGBB形式）"
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0,
+              "default": 1,
+              "description": "罫線の太さ（pt単位）"
+            }
+          }
+        },
+        "style": {
+          "$ref": "#/definitions/Style"
+        }
+      }
+    },
+    "ConnectorEndpoint": {
+      "type": "object",
+      "description": "コネクタの始点または終点。target_id による図形アンカー接続、または fallback_point による自由座標指定を行う。",
+      "properties": {
+        "target_id": {
+          "type": "string",
+          "description": "接続先要素の id（同一スライド内の要素ID）"
+        },
+        "anchor": {
+          "type": "string",
+          "enum": ["top", "bottom", "left", "right"],
+          "default": "right",
+          "description": "接続先要素の接続辺（\"top\" / \"bottom\" / \"left\" / \"right\"）"
+        },
+        "fallback_point": {
+          "$ref": "#/definitions/Point",
+          "description": "target_id 未指定時（またはフォールバック時）の絶対座標（論理px）"
+        },
+        "marker": {
+          "type": "string",
+          "enum": ["none", "arrow"],
+          "default": "none",
+          "description": "端点マーカー（\"none\": なし / \"arrow\": 矢印）"
+        }
+      },
+      "anyOf": [
+        { "required": ["target_id"] },
+        { "required": ["fallback_point"] }
+      ]
+    },
+    "ConnectorNode": {
+      "type": "object",
+      "description": "要素同士または任意座標を結ぶコネクタ線（直線・カギ線）。",
+      "required": [
+        "id",
+        "type",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ドキュメント全体で一意な要素ID"
+        },
+        "type": {
+          "const": "connector",
+          "description": "要素種別（固定値 \"connector\"）"
+        },
+        "name": {
+          "type": "string",
+          "description": "任意の要素名メモ"
+        },
+        "line_type": {
+          "type": "string",
+          "enum": ["straight", "orthogonal"],
+          "default": "straight",
+          "description": "コネクタの線種（\"straight\": 直線 / \"orthogonal\": カギ線、省略時は \"straight\"）。"
+        },
+        "start": {
+          "$ref": "#/definitions/ConnectorEndpoint",
+          "description": "コネクタの始点設定"
+        },
+        "end": {
+          "$ref": "#/definitions/ConnectorEndpoint",
+          "description": "コネクタの終点設定"
+        },
+        "style": {
+          "$ref": "#/definitions/Style"
+        }
+      }
+    },
+    "Master": {
+      "type": "object",
+      "description": "スライドマスターのレイアウト・背景・共通装飾定義。",
+      "required": [
+        "background"
+      ],
+      "properties": {
+        "background": {
+          "$ref": "#/definitions/MasterBackground",
+          "description": "マスターの背景設定（単色または画像）"
+        },
+        "footer": {
+          "description": "共通フッターテキスト設定（不要な場合は省略または null）。",
+          "anyOf": [
+            { "$ref": "#/definitions/MasterFooter" },
+            { "type": "null" }
+          ]
+        },
+        "slideNumber": {
+          "description": "スライド番号表示設定（不要な場合は省略または null）。",
+          "anyOf": [
+            { "$ref": "#/definitions/MasterSlideNumber" },
+            { "type": "null" }
+          ]
+        },
+        "elements": {
+          "type": "array",
+          "description": "マスター上に配置する共通装飾要素（図形・直線コネクタ・Base64画像・テキストボックス）。",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/definitions/MasterDecorationShape" },
+              { "$ref": "#/definitions/MasterDecorationConnector" },
+              { "$ref": "#/definitions/MasterDecorationImage" },
+              { "$ref": "#/definitions/MasterDecorationText" }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "MasterBackground": {
+      "type": "object",
+      "description": "マスター背景設定（color または image のいずれかが必須）。",
+      "properties": {
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "背景塗りつぶし色（#RRGGBB形式）"
+        },
+        "image": {
+          "type": "string",
+          "pattern": "^data:image/(png|jpeg|svg\\+xml);base64,",
+          "description": "背景画像のBase64データURI"
+        }
+      },
+      "anyOf": [
+        { "required": ["color"] },
+        { "required": ["image"] }
+      ],
+      "additionalProperties": false
+    },
+    "MasterFooter": {
+      "type": "object",
+      "description": "マスターのフッター定義。",
+      "required": ["text", "x", "y"],
+      "properties": {
+        "text": { "type": "string", "description": "フッター表示文字列" },
+        "x": { "type": "number", "description": "左上のX座標（論理px）" },
+        "y": { "type": "number", "description": "左上のY座標（論理px）" },
+        "fontSize": { "type": "number", "exclusiveMinimum": 0, "default": 10, "description": "フォントサイズ（pt）" },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "default": "#64748B", "description": "文字色（#RRGGBB形式）" },
+        "font_family": { "type": "string", "minLength": 1, "description": "フォントファミリー名" }
+      },
+      "additionalProperties": false
+    },
+    "MasterSlideNumber": {
+      "type": "object",
+      "description": "マスターのページ番号表示位置・スタイル定義。",
+      "required": ["x", "y"],
+      "properties": {
+        "x": { "type": "number", "description": "左上のX座標（論理px）" },
+        "y": { "type": "number", "description": "左上のY座標（論理px）" },
+        "fontSize": { "type": "number", "exclusiveMinimum": 0, "default": 10, "description": "フォントサイズ（pt）" },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "default": "#64748B", "description": "文字色（#RRGGBB形式）" },
+        "font_family": { "type": "string", "minLength": 1, "description": "フォントファミリー名" }
+      },
+      "additionalProperties": false
+    },
+    "CellStyle": {
+      "type": "object",
+      "description": "テーブルセル個別のスタイル上書き設定。",
+      "properties": {
+        "fill": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "セル背景色（#RRGGBB形式）" },
+        "align": { "enum": ["left", "center", "right"], "description": "水平揃え" },
+        "vertical_align": { "enum": ["top", "middle", "bottom"], "description": "垂直揃え" },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "セル基本文字色（#RRGGBB形式）" },
+        "accent_color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "セル内のインラインアクセント記法（`text`）に適用する文字色（#RRGGBB形式）"
+        },
+        "font_family": { "type": "string", "minLength": 1, "description": "セル個別フォント名" },
+        "fontSize": { "type": "number", "minimum": 1, "description": "セル個別フォントサイズ（pt）" },
+        "lineSpacing": { "type": "number", "exclusiveMinimum": 0, "maximum": 9.99, "description": "セル個別行間倍率" }
+      },
+      "additionalProperties": false
+    },
+    "MasterDecorationShape": {
+      "type": "object",
+      "description": "マスター上の装飾図形（rectangle / ellipse）。",
+      "required": ["id", "type", "shape_type", "transform"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "ドキュメント全体で一意なマスター要素ID" },
+        "type": { "const": "shape" },
+        "shape_type": { "enum": ["rectangle", "ellipse"] },
+        "transform": { "$ref": "#/definitions/Transform" },
+        "style": { "$ref": "#/definitions/Style" }
+      },
+      "additionalProperties": false
+    },
+    "MasterDecorationConnector": {
+      "type": "object",
+      "description": "マスター上の装飾線（fallback_point による座標指定のみ）。",
+      "required": ["id", "type", "start", "end"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "ドキュメント全体で一意なマスター要素ID" },
+        "type": { "const": "connector" },
+        "name": { "type": "string", "description": "任意の要素名メモ" },
+        "line_type": {
+          "type": "string",
+          "enum": ["straight", "orthogonal"],
+          "default": "straight",
+          "description": "線種（省略時は \"straight\"）"
+        },
+        "start": {
+          "type": "object",
+          "required": ["fallback_point"],
+          "properties": {
+            "fallback_point": { "$ref": "#/definitions/Point" },
+            "marker": { "type": "string", "enum": ["none", "arrow"], "default": "none" }
+          },
+          "additionalProperties": false
+        },
+        "end": {
+          "type": "object",
+          "required": ["fallback_point"],
+          "properties": {
+            "fallback_point": { "$ref": "#/definitions/Point" },
+            "marker": { "type": "string", "enum": ["none", "arrow"], "default": "none" }
+          },
+          "additionalProperties": false
+        },
+        "style": { "$ref": "#/definitions/Style" }
+      },
+      "additionalProperties": false
+    },
+    "MasterDecorationImage": {
+      "type": "object",
+      "description": "マスター上の装飾画像（ロゴ等）。",
+      "required": ["id", "type", "transform", "source"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "ドキュメント全体で一意なマスター要素ID" },
+        "type": { "const": "image" },
+        "transform": { "$ref": "#/definitions/Transform" },
+        "source": {
+          "type": "object",
+          "required": ["base64"],
+          "properties": {
+            "base64": {
+              "type": "string",
+              "pattern": "^data:image/(png|jpeg|svg\\+xml);base64,[A-Za-z0-9+/]+={0,2}$",
+              "description": "Base64データURI形式の画像データ"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "MasterDecorationText": {
+      "type": "object",
+      "description": "マスター上の固定テキストボックス。",
+      "required": ["id", "type", "shape_type", "transform"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "ドキュメント全体で一意なマスター要素ID" },
+        "type": { "const": "shape" },
+        "shape_type": { "const": "text_box" },
+        "transform": { "$ref": "#/definitions/Transform" },
+        "markdown": { "type": "string", "default": "", "description": "表示テキスト（Markdown対応、省略時は空文字）" },
+        "style": { "$ref": "#/definitions/MasterTextStyle" }
+      },
+      "additionalProperties": false
+    },
+    "MasterTextStyle": {
+      "type": "object",
+      "description": "マスターテキストボックス専用のスタイル定義。",
+      "properties": {
+        "font_family": { "type": "string", "minLength": 1, "description": "フォントファミリー名" },
+        "fontSize": { "type": "number", "exclusiveMinimum": 0, "description": "フォントサイズ（pt）" },
+        "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "基本文字色（#RRGGBB形式）" },
+        "accent_color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "インラインアクセント記法（`text`）の文字色（#RRGGBB形式）" },
+        "lineSpacing": { "type": "number", "exclusiveMinimum": 0, "maximum": 9.99, "description": "行間倍率" },
+        "align": { "enum": ["left", "center", "right"], "description": "水平揃え" },
+        "vertical_align": { "enum": ["top", "middle", "bottom"], "description": "垂直揃え" },
+        "padding": { "type": "number", "minimum": 0, "description": "内側余白（pt）" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$comment": "MD-Slide JSON v1.0 / Official Release Schema."
+}

@@ -1,0 +1,603 @@
+{
+  "format": "md-slide-json",
+  "version": "1.0",
+  "metadata": {
+    "title": "MD-Slide_JSON_Studio_v1.0_Overview",
+    "canvas_size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "pptx_width_cm": 33.867,
+    "text_defaults": {
+      "font_family": "Noto Sans JP",
+      "fontSize": 14,
+      "color": "#1E293B",
+      "accent_color": "#DC2626",
+      "lineSpacing": 1.35
+    }
+  },
+  "masters": {
+    "standard": {
+      "background": {
+        "color": "#F8FAFC"
+      },
+      "footer": {
+        "text": "MD-Slide JSON Studio v1.0",
+        "x": 80,
+        "y": 1030,
+        "fontSize": 10,
+        "color": "#64748B"
+      },
+      "slideNumber": {
+        "x": 1820,
+        "y": 1030,
+        "fontSize": 10,
+        "color": "#64748B"
+      },
+      "elements": [
+        {
+          "id": "m-std-top",
+          "type": "shape",
+          "shape_type": "rectangle",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "width": 1920,
+            "height": 10
+          },
+          "style": {
+            "fill": "#2563EB"
+          }
+        },
+        {
+          "id": "m-std-line",
+          "type": "connector",
+          "line_type": "straight",
+          "start": {
+            "fallback_point": {
+              "x": 80,
+              "y": 122
+            }
+          },
+          "end": {
+            "fallback_point": {
+              "x": 1840,
+              "y": 122
+            }
+          },
+          "style": {
+            "stroke": "#CBD5E1",
+            "strokeWidth": 1
+          }
+        }
+      ]
+    },
+    "cover": {
+      "background": {
+        "color": "#0F172A"
+      },
+      "elements": [
+        {
+          "id": "m-cov-accent",
+          "type": "shape",
+          "shape_type": "rectangle",
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "width": 28,
+            "height": 1080
+          },
+          "style": {
+            "fill": "#3B82F6"
+          }
+        },
+        {
+          "id": "m-cov-deco",
+          "type": "shape",
+          "shape_type": "ellipse",
+          "transform": {
+            "x": 1480,
+            "y": -160,
+            "width": 620,
+            "height": 620
+          },
+          "style": {
+            "fill": "#1E293B"
+          }
+        }
+      ]
+    },
+    "section": {
+      "background": {
+        "color": "#1E3A8A"
+      },
+      "elements": [
+        {
+          "id": "m-sec-bar",
+          "type": "shape",
+          "shape_type": "rectangle",
+          "transform": {
+            "x": 140,
+            "y": 620,
+            "width": 240,
+            "height": 8
+          },
+          "style": {
+            "fill": "#38BDF8"
+          }
+        }
+      ]
+    },
+    "closing": {
+      "background": {
+        "color": "#0F172A"
+      },
+      "elements": [
+        {
+          "id": "m-cls-bar",
+          "type": "shape",
+          "shape_type": "rectangle",
+          "transform": {
+            "x": 0,
+            "y": 1052,
+            "width": 1920,
+            "height": 28
+          },
+          "style": {
+            "fill": "#10B981"
+          }
+        }
+      ]
+    }
+  },
+  "slides": [
+    {
+      "id": "slide-1",
+      "master": "cover",
+      "notes": "1ページ目：MD-Slide JSON Studio v1.0 の概要紹介です。",
+      "elements": [
+        {
+          "id": "s1-badge",
+          "type": "shape",
+          "shape_type": "round_rectangle",
+          "transform": {
+            "x": 140,
+            "y": 270,
+            "width": 380,
+            "height": 48
+          },
+          "markdown": "**Official Release v1.0**",
+          "style": {
+            "fill": "#1D4ED8",
+            "color": "#FFFFFF",
+            "fontSize": 14,
+            "align": "center",
+            "vertical_align": "middle",
+            "padding": 4
+          }
+        },
+        {
+          "id": "s1-title",
+          "type": "shape",
+          "shape_type": "text_box",
+          "transform": {
+            "x": 140,
+            "y": 348,
+            "width": 1560,
+            "height": 210
+          },
+          "markdown": "# MD-Slide JSON Studio\n### AI（LLM）での構成生成から GUI ライブ編集・ネイティブ PPTX 出力までを完結",
+          "style": {
+            "fontSize": 24,
+            "color": "#F8FAFC",
+            "align": "left",
+            "vertical_align": "middle"
+          }
+        },
+        {
+          "id": "s1-sub",
+          "type": "shape",
+          "shape_type": "text_box",
+          "transform": {
+            "x": 146,
+            "y": 620,
+            "width": 1400,
+            "height": 90
+          },
+          "markdown": "完全オフライン単体 HTML 版 ／ VS Code 拡張機能版 対応",
+          "style": {
+            "fontSize": 15,
+            "color": "#94A3B8",
+            "align": "left",
+            "vertical_align": "middle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slide-2",
+      "master": "standard",
+      "notes": "2ページ目：ツール全体のワークフローと3つの強みを図解で説明します。",
+      "elements": [
+        {
+          "id": "s2-header",
+          "type": "shape",
+          "shape_type": "text_box",
+          "transform": {
+            "x": 80,
+            "y": 42,
+            "width": 1760,
+            "height": 70
+          },
+          "markdown": "## 1. ツール概要：AI 生成と PowerPoint 仕上げの架け橋",
+          "style": {
+            "fontSize": 20,
+            "color": "#0F172A",
+            "vertical_align": "middle"
+          }
+        },
+        {
+          "id": "s2-step1",
+          "type": "shape",
+          "shape_type": "round_rectangle",
+          "transform": {
+            "x": 68,
+            "y": 210,
+            "width": 550,
+            "height": 340
+          },
+          "markdown": "### ① AI で JSON 生成\n- 構造化された `v1.0 スキーマ`\n- 省略補完により最小記述でOK\n- マスター分離で会社書式にも対応",
+          "style": {
+            "fill": "#EFF6FF",
+            "stroke": "#2563EB",
+            "strokeWidth": 2,
+            "fontSize": 13,
+            "vertical_align": "middle"
+          }
+        },
+        {
+          "id": "s2-step2",
+          "type": "shape",
+          "shape_type": "round_rectangle",
+          "transform": {
+            "x": 688,
+            "y": 210,
+            "width": 550,
+            "height": 340
+          },
+          "markdown": "### ② GUI で直感ライブ編集\n- ダブルクリックで ==インライン編集==\n- 範囲選択・複数同時移動・整列\n- 画像の `Ctrl+V` 直接貼付に対応",
+          "style": {
+            "fill": "#F0FDF4",
+            "stroke": "#10B981",
+            "strokeWidth": 2,
+            "fontSize": 13,
+            "vertical_align": "middle"
+          }
+        },
+        {
+          "id": "s2-step3",
+          "type": "shape",
+          "shape_type": "round_rectangle",
+          "transform": {
+            "x": 1308,
+            "y": 210,
+            "width": 550,
+            "height": 340
+          },
+          "markdown": "### ③ ネイティブ PPTX 出力\n- 画像化ではなく __再編集可能__\n- 数式（OMML）・グループを保持\n- 既存の PowerPoint 環境で共有可",
+          "style": {
+            "fill": "#FEFCE8",
+            "stroke": "#D97706",
+            "strokeWidth": 2,
+            "fontSize": 13,
+            "vertical_align": "middle"
+          }
+        },
+        {
+          "id": "s2-conn-1",
+          "type": "connector",
+          "line_type": "straight",
+          "start": {
+            "target_id": "s2-step1",
+            "anchor": "right",
+            "marker": "none"
+          },
+          "end": {
+            "target_id": "s2-step2",
+            "anchor": "left",
+            "marker": "arrow"
+          },
+          "style": {
+            "stroke": "#2563EB",
+            "strokeWidth": 3
+          }
+        },
+        {
+          "id": "s2-conn-2",
+          "type": "connector",
+          "line_type": "straight",
+          "start": {
+            "target_id": "s2-step2",
+            "anchor": "right",
+            "marker": "none"
+          },
+          "end": {
+            "target_id": "s2-step3",
+            "anchor": "left",
+            "marker": "arrow"
+          },
+          "style": {
+            "stroke": "#10B981",
+            "strokeWidth": 3
+          }
+        },
+        {
+          "id": "s2-grp-banner",
+          "type": "group",
+          "transform": {
+            "x": 100,
+            "y": 640,
+            "width": 1720,
+            "height": 260
+          },
+          "reference_size": {
+            "width": 1720,
+            "height": 260
+          },
+          "style": {
+            "fill": "#FFFFFF",
+            "stroke": "#CBD5E1",
+            "strokeWidth": 1
+          },
+          "children": [
+            {
+              "id": "s2-grp-tag",
+              "type": "shape",
+              "shape_type": "rectangle",
+              "transform": {
+                "x": 0,
+                "y": 0,
+                "width": 24,
+                "height": 260
+              },
+              "style": {
+                "fill": "#2563EB"
+              }
+            },
+            {
+              "id": "s2-grp-txt",
+              "type": "shape",
+              "shape_type": "text_box",
+              "transform": {
+                "x": 56,
+                "y": 24,
+                "width": 1620,
+                "height": 212
+              },
+              "markdown": "### 選べる2つの動作エディション\n- **単体 HTML 版**：サーバー不要・完全オフラインで動作。ブラウザで開くだけで即利用可能。\n- **VS Code 拡張機能版**：左の JSON エディタと右のプレビューが双方向同期。カーソル追従や `Ctrl+Z` 履歴も連動。",
+              "style": {
+                "fontSize": 14,
+                "vertical_align": "middle"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide-3",
+      "master": "standard",
+      "notes": "3ページ目：Markdown装飾とネイティブ数式・テーブル変換機能の紹介です。",
+      "elements": [
+        {
+          "id": "s3-header",
+          "type": "shape",
+          "shape_type": "text_box",
+          "transform": {
+            "x": 80,
+            "y": 42,
+            "width": 1760,
+            "height": 70
+          },
+          "markdown": "## 2. Markdown 装飾・LaTeX 数式・テーブルのネイティブ変換",
+          "style": {
+            "fontSize": 20,
+            "color": "#0F172A",
+            "vertical_align": "middle"
+          }
+        },
+        {
+          "id": "s3-left-card",
+          "type": "shape",
+          "shape_type": "round_rectangle",
+          "transform": {
+            "x": 80,
+            "y": 170,
+            "width": 840,
+            "height": 780
+          },
+          "markdown": "### 豊富なインライン装飾と入れ子対応\n- **太字**・*斜体*・__下線__・~~打ち消し~~ に対応\n- 重要な語句は `アクセント文字色` や ==黄色ハイライト== で強調\n- 複合入れ子もOK：==`__***太字＋斜体＋下線＋強調***__`==\n\n### ネイティブ数式（LaTeX → OMML）\n- インライン数式：$E = mc^2$ や $\\alpha + \\beta = \\gamma$\n- ブロック数式も PowerPoint 上で再編集可能：\n$$\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}$$",
+          "style": {
+            "fill": "#FFFFFF",
+            "stroke": "#94A3B8",
+            "strokeWidth": 1,
+            "fontSize": 14,
+            "padding": 24
+          }
+        },
+        {
+          "id": "s3-table",
+          "type": "table",
+          "transform": {
+            "x": 960,
+            "y": 170,
+            "width": 880,
+            "height": 780
+          },
+          "column_widths": [
+            0.28,
+            0.36,
+            0.36
+          ],
+          "border": {
+            "color": "#CBD5E1",
+            "width": 1
+          },
+          "style": {
+            "fontSize": 13,
+            "padding": 12
+          },
+          "rows": [
+            [
+              {
+                "markdown": "**比較項目**",
+                "style": {
+                  "fill": "#1E3A8A",
+                  "color": "#FFFFFF",
+                  "align": "center"
+                }
+              },
+              {
+                "markdown": "**従来のスライドツール**",
+                "style": {
+                  "fill": "#1E3A8A",
+                  "color": "#FFFFFF",
+                  "align": "center"
+                }
+              },
+              {
+                "markdown": "**MD-Slide JSON Studio**",
+                "style": {
+                  "fill": "#1E3A8A",
+                  "color": "#FFFFFF",
+                  "align": "center"
+                }
+              }
+            ],
+            [
+              {
+                "markdown": "**PPTX 出力形式**"
+              },
+              {
+                "markdown": "画像貼り付け or PDF変換が中心"
+              },
+              {
+                "markdown": "`再編集可能なネイティブ図形`"
+              }
+            ],
+            [
+              {
+                "markdown": "**数式の扱い**"
+              },
+              {
+                "markdown": "画像化され後から修正不可"
+              },
+              {
+                "markdown": "==ネイティブ数式（OMML）== に変換"
+              }
+            ],
+            [
+              {
+                "markdown": "**レイアウト微調整**"
+              },
+              {
+                "markdown": "コード修正のみで座標調整が大変"
+              },
+              {
+                "markdown": "プレビュー上で __ドラッグ・整列__ 可能"
+              }
+            ],
+            [
+              {
+                "markdown": "**会社テンプレート**"
+              },
+              {
+                "markdown": "CSSでの再現に手間がかかる"
+              },
+              {
+                "markdown": "`masters` 定義で背景・ロゴを共通化"
+              }
+            ]
+          ],
+          "row_heights": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slide-4",
+      "master": "section",
+      "notes": "4ページ目：中表紙マスター（section）のサンプルです。",
+      "elements": [
+        {
+          "id": "s4-title",
+          "type": "shape",
+          "shape_type": "text_box",
+          "transform": {
+            "x": 140,
+            "y": 380,
+            "width": 1640,
+            "height": 200
+          },
+          "markdown": "# GUI 編集＆プレゼン再生機能\n### 直感的なキャンバス操作と発表者ビュー",
+          "style": {
+            "fontSize": 24,
+            "color": "#FFFFFF",
+            "vertical_align": "middle"
+          }
+        }
+      ]
+    },
+    {
+      "id": "slide-5",
+      "master": "closing",
+      "notes": "5ページ目：クロージングスライドです。F5キーでプレゼン再生も試せます。",
+      "elements": [
+        {
+          "id": "s5-title",
+          "type": "shape",
+          "shape_type": "text_box",
+          "transform": {
+            "x": 140,
+            "y": 238,
+            "width": 1640,
+            "height": 140
+          },
+          "markdown": "**さあ、MD-Slide JSON Studio を\n始めましょう**",
+          "style": {
+            "fontSize": 40,
+            "color": "#FFFFFF",
+            "align": "center",
+            "vertical_align": "middle"
+          }
+        },
+        {
+          "id": "s5-summary",
+          "type": "shape",
+          "shape_type": "round_rectangle",
+          "transform": {
+            "x": 320,
+            "y": 500,
+            "width": 1280,
+            "height": 360
+          },
+          "markdown": "### 今すぐ試せる操作ヒント\n- **ダブルクリック**：テキストや表セルをその場でライブ編集\n- **空白ドラッグ / `Shift+クリック`**：複数選択して一括移動・整列・コピー＆ペースト\n- **`Ctrl + V`**：スクリーンショットなどの外部画像を直接貼り付け\n- **`F5` キー**：タイマー・レーザーポインタ（`L`）・発表者ビュー（`P`）付きで全画面再生",
+          "style": {
+            "fill": "#1E293B",
+            "stroke": "#38BDF8",
+            "strokeWidth": 2,
+            "color": "#F8FAFC",
+            "accent_color": "#38BDF8",
+            "fontSize": 15,
+            "vertical_align": "middle"
+          }
+        }
+      ]
+    }
+  ]
+}

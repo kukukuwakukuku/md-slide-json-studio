@@ -1,0 +1,106 @@
+{
+  "name": "md-slide-json-studio",
+  "displayName": "MD-Slide JSON Studio",
+  "description": "MD-Slide JSON v1.0 をリアルタイムプレビュー・GUI編集し、ネイティブ PPTX へ出力するスタジオ拡張機能",
+  "version": "1.0.0",
+  "license": "MIT",
+  "publisher": "kukukuwakukuku",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Formatters",
+    "Other"
+  ],
+  "activationEvents": [
+    "onCustomEditor:mdSlide.previewEditor",
+    "onCommand:mdSlide.openSplitEditor"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "jsonValidation": [
+      {
+        "fileMatch": ["*.mdslide.json", "*.mdslide"],
+        "url": "./schemas/md-slide-v1.0.schema.json"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "mdSlide.previewEditor",
+        "displayName": "MD-Slide Visual Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.mdslide.json"
+          },
+          {
+            "filenamePattern": "*.mdslide"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "mdSlide.openSplitEditor",
+        "title": "MD-Slide: 左右分割でプレビュー編集を開く",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "mdSlide.noop",
+        "title": "MD-Slide: Pass Shortcut to Preview"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+b",
+        "command": "mdSlide.noop",
+        "when": "activeCustomEditorId == 'mdSlide.previewEditor'"
+      },
+      {
+        "key": "ctrl+i",
+        "command": "mdSlide.noop",
+        "when": "activeCustomEditorId == 'mdSlide.previewEditor'"
+      },
+      {
+        "key": "ctrl+u",
+        "command": "mdSlide.noop",
+        "when": "activeCustomEditorId == 'mdSlide.previewEditor'"
+      },
+      {
+        "key": "ctrl+e",
+        "command": "mdSlide.noop",
+        "when": "activeCustomEditorId == 'mdSlide.previewEditor'"
+      },
+      {
+        "key": "ctrl+m",
+        "command": "mdSlide.noop",
+        "when": "activeCustomEditorId == 'mdSlide.previewEditor'"
+      },
+      {
+        "key": "ctrl+g",
+        "command": "mdSlide.noop",
+        "when": "activeCustomEditorId == 'mdSlide.previewEditor'"
+      },
+      {
+        "key": "ctrl+shift+g",
+        "command": "mdSlide.noop",
+        "when": "activeCustomEditorId == 'mdSlide.previewEditor'"
+      },
+      {
+        "key": "ctrl+d",
+        "command": "mdSlide.noop",
+        "when": "activeCustomEditorId == 'mdSlide.previewEditor'"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mdSlide.openSplitEditor",
+          "when": "resourceFilename =~ /\\.mdslide(\\.json)?$/",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}
